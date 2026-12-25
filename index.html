@@ -3,142 +3,578 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uttam Variya | Full Stack Developer</title>
+<title>Variya Uttam | Full Stack Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:radial-gradient(circle at top right,#164a7a,#0a2540 55%);color:white;overflow-x:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;position:sticky;top:0;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);z-index:10}
-.logo{font-size:28px;font-weight:bold}.logo span{color:#f5b700}
-nav a{color:white;text-decoration:none;margin-left:25px;font-weight:bold}
-nav a:hover{color:#f5b700}
-.hero{display:flex;align-items:center;justify-content:space-between;padding:60px 8%;gap:40px;flex-wrap:wrap;animation:up 1s ease}
-@keyframes up{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
-.hero h3{color:#f5b700;letter-spacing:3px}
-.hero h1{font-size:64px;margin:15px 0;text-shadow:0 0 25px rgba(127,196,232,.45)}
-.hero h2{color:#7fc4e8;font-size:32px}
-.hero p{margin:20px 0;line-height:1.7;color:#dbe7f3;max-width:560px}
-.ai{color:#f5b700;font-weight:bold}
-.btn{display:inline-block;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin-right:15px;transition:.3s}
+body{background:radial-gradient(circle at 80% 20%,#123a6b,#050d1f 60%);color:white;min-height:100vh;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 5%;position:sticky;top:0;background:rgba(5,13,31,.94);backdrop-filter:blur(10px);z-index:20;border-bottom:1px solid rgba(245,183,0,.35)}
+.logo{font-size:32px;font-weight:bold;letter-spacing:1px;line-height:1.1}
+.logo span{color:#f5b700}
+.logo small{display:block;font-size:13px;letter-spacing:5px;color:#f5b700;margin-top:4px}
+.menu a{color:white;text-decoration:none;margin:0 20px;font-weight:bold;cursor:pointer;padding-bottom:8px;font-size:20px}
+.menu a:hover,.menu a.active{color:#f5b700;border-bottom:3px solid #f5b700}
+.hire{border:2px solid #f5b700;color:#f5b700;padding:14px 30px;border-radius:30px;text-decoration:none;font-weight:bold;cursor:pointer;font-size:19px}
+.hire:hover{background:#f5b700;color:#050d1f}
+.page{display:none;padding:55px 7%;animation:up .6s ease}
+.page.show{display:block}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:45px;flex-wrap:wrap}
+.badge{display:inline-block;border:1px solid rgba(245,183,0,.6);padding:10px 20px;border-radius:30px;background:rgba(18,54,94,.6);margin-bottom:25px;font-size:17px}
+.dot{color:#2ee66b}
+.hello{letter-spacing:5px;color:#dbe7f3;font-size:18px}
+h1{font-size:88px;line-height:1;margin:14px 0}
+h1 span{display:block;color:#f5b700;text-shadow:0 0 35px rgba(245,183,0,.55)}
+.role{font-size:38px;font-weight:bold}
+.role span{color:#f5b700}
+.place{color:#f5b700;margin:16px 0;font-weight:bold;font-size:19px}
+.desc{color:#e6eef8;line-height:1.9;max-width:620px;margin-bottom:30px;font-size:20px}
+.desc b{color:#f5b700}
+.btn{display:inline-block;padding:16px 32px;border-radius:12px;text-decoration:none;font-weight:bold;margin:0 12px 14px 0;cursor:pointer;transition:.3s;font-size:17px}
 .btn:hover{transform:translateY(-4px)}
-.gold{background:#f5b700;color:#0a2540;box-shadow:0 8px 25px rgba(245,183,0,.4)}
-.line{border:2px solid #f5b700;color:#f5b700}
-.photo{width:340px;height:420px;object-fit:cover;border-radius:25px;border:4px solid #f5b700;box-shadow:0 0 55px rgba(245,183,0,.55);animation:float 3.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.stats{display:flex;gap:20px;padding:20px 8%;flex-wrap:wrap}
-.card{background:rgba(18,54,94,.9);padding:25px;border-radius:18px;min-width:200px;text-align:center;flex:1;transition:.3s}
-.card:hover{transform:translateY(-7px)}
-.card h2{color:#f5b700;font-size:36px}
-.marks{margin:20px 8%;background:rgba(18,54,94,.9);border-radius:22px;padding:35px}
-.marks h2{text-align:center;color:#f5b700;margin-bottom:30px;letter-spacing:2px}
-.bars{display:flex;align-items:flex-end;justify-content:space-around;height:230px}
-.barbox{text-align:center}
-.bar{width:64px;margin:0 auto;border-radius:12px 12px 0 0;background:linear-gradient(#7fc4e8,#1d6fb8);animation:grow 1.4s ease}
-@keyframes grow{from{height:0}}
-.best{background:linear-gradient(#ffd94d,#f5b700);box-shadow:0 0 25px rgba(245,183,0,.65)}
-.score{font-weight:bold;font-size:20px;margin-bottom:10px}
-.sem{margin-top:12px;color:#dbe7f3;font-weight:bold}
-.section{padding:50px 8%}
-.section h2{text-align:center;color:#f5b700;font-size:36px;margin-bottom:35px;letter-spacing:2px}
-.skills{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.skill{background:#12365e;border:1px solid #7fc4e8;padding:12px 22px;border-radius:30px;font-weight:bold;transition:.3s}
-.skill:hover{background:#f5b700;color:#0a2540;transform:translateY(-4px)}
-.projects{display:flex;gap:25px;flex-wrap:wrap}
-.project{background:#12365e;border-radius:22px;padding:32px;flex:1;min-width:300px;transition:.3s}
-.project:hover{transform:translateY(-8px);box-shadow:0 15px 35px rgba(0,0,0,.4)}
-.project h3{font-size:28px;margin-bottom:8px}
-.project h4{color:#7fc4e8;margin-bottom:15px}
-.project p{line-height:1.7;color:#dbe7f3;margin-bottom:18px}
-.tag{display:inline-block;background:#0a2540;color:#f5b700;padding:6px 14px;border-radius:20px;margin:0 6px 14px 0;font-size:14px;font-weight:bold}
-.contact{text-align:center}
-.contact p{color:#dbe7f3;margin-bottom:25px;line-height:1.7}
-footer{text-align:center;padding:25px;background:#071a2e;color:#dbe7f3}
+.gold{background:linear-gradient(#ffd94d,#f5b700);color:#050d1f;box-shadow:0 10px 30px rgba(245,183,0,.4)}
+.line{border:1px solid #f5b700;color:white;background:rgba(18,54,94,.4)}
+.social{margin:8px 0 24px}
+.social a{display:inline-block;border:1px solid #315b8a;background:rgba(10,30,58,.9);color:white;text-decoration:none;padding:11px 20px;border-radius:30px;margin:0 9px 10px 0;font-weight:bold;transition:.3s}
+.social a:hover{background:#f5b700;color:#050d1f;transform:translateY(-4px)}
+.chips{margin:6px 0 30px;max-width:680px}
+.chip{display:inline-block;border:1px solid #315b8a;background:rgba(18,54,94,.7);padding:10px 17px;border-radius:10px;margin:0 8px 10px 0;font-weight:bold;font-size:16px;transition:.3s;cursor:default}
+.chip:hover{background:#f5b700;color:#050d1f;transform:translateY(-4px)}
+.stats{display:flex;gap:16px;flex-wrap:wrap}
+.stat{background:rgba(10,30,58,.85);border:1px solid rgba(245,183,0,.35);border-radius:16px;padding:22px;width:155px;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-6px);border-color:#f5b700}
+.stat b{font-size:32px;display:block;margin:6px 0}
+.stat span{color:#c9d6e8;font-size:15px}
+.livebanner{margin-top:38px;background:linear-gradient(120deg,rgba(245,183,0,.2),rgba(18,54,94,.95));border:2px solid #f5b700;border-radius:22px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;box-shadow:0 0 45px rgba(245,183,0,.25)}
+.livebanner h3{font-size:28px;margin-bottom:8px}
+.livebanner h3 span{color:#f5b700}
+.livebanner p{color:#e6eef8;font-size:18px;line-height:1.7}
+.photowrap{position:relative}
+.photo{width:400px;height:520px;object-fit:cover;border-radius:45px;border:3px solid #f5b700;box-shadow:0 0 70px rgba(245,183,0,.55),0 0 120px rgba(47,128,237,.45);animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.floatcard{position:absolute;background:rgba(10,30,58,.92);border:1px solid rgba(245,183,0,.5);border-radius:14px;padding:13px 18px;font-weight:bold}
+.floatcard small{display:block;color:#c9d6e8;font-weight:normal}
+.fc1{top:35px;right:-25px}.fc2{bottom:70px;left:-45px}.fc3{bottom:15px;right:-30px}
+.title{text-align:center;color:#f5b700;font-size:46px;letter-spacing:2px;margin-bottom:18px}
+.sub{text-align:center;color:#c9d6e8;max-width:850px;margin:0 auto 42px;line-height:1.8;font-size:20px}
+.aboutwrap{display:flex;gap:45px;flex-wrap:wrap;align-items:flex-start}
+.aboutphoto{width:350px;height:460px;object-fit:cover;border-radius:28px;border:3px solid #f5b700;box-shadow:0 0 50px rgba(245,183,0,.45)}
+.aboutinfo{flex:1;min-width:330px}
+.aboutinfo h3{font-size:42px;margin-bottom:8px}
+.aboutinfo h3 span{color:#f5b700}
+.aboutinfo h4{color:#7fc4e8;font-size:24px;margin-bottom:22px}
+.aboutinfo p{color:#e6eef8;line-height:1.95;margin-bottom:20px;font-size:20px}
+.aboutinfo p b{color:#f5b700}
+.details{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0}
+.detail{background:rgba(10,30,58,.9);border:1px solid rgba(245,183,0,.35);border-radius:14px;padding:18px 20px;flex:1 1 30%;min-width:230px;overflow:hidden}
+.detail small{color:#7fc4e8;display:block;margin-bottom:6px;font-weight:bold;letter-spacing:1px;font-size:14px}
+.detail b{font-size:18px;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+.detail a{color:white;text-decoration:none}
+.detail a:hover{color:#f5b700}
+.what{display:flex;gap:20px;flex-wrap:wrap;margin:42px 0}
+.whatcard{background:rgba(10,30,58,.9);border:1px solid rgba(245,183,0,.3);border-radius:18px;padding:30px;flex:1;min-width:230px;transition:.3s}
+.whatcard:hover{transform:translateY(-7px);border-color:#f5b700}
+.whatcard h3{color:#f5b700;margin-bottom:14px;font-size:25px}
+.whatcard p{color:#e6eef8;line-height:1.85;font-size:18px}
+.box{background:rgba(10,30,58,.85);border:1px solid rgba(245,183,0,.3);border-radius:22px;padding:40px;line-height:1.95;color:#e6eef8;margin:0 auto;font-size:20px}
+.box b{color:#f5b700}
+.box h3{color:#f5b700;font-size:34px;margin-bottom:20px}
+.box p{margin-bottom:20px}
+.skillgroup{margin-bottom:45px}
+.skillgroup>h3{font-size:30px;margin-bottom:22px}
+.skillgroup>h3 span{color:#f5b700}
+.skillgrid{display:flex;gap:20px;flex-wrap:wrap}
+.skillcard{background:linear-gradient(145deg,rgba(18,54,94,.95),rgba(5,13,31,.95));border:1px solid rgba(127,196,232,.4);border-radius:20px;padding:28px;flex:1;min-width:260px;transition:.35s;position:relative;overflow:hidden}
+.skillcard:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#f5b700,#7fc4e8)}
+.skillcard:hover{transform:translateY(-9px) scale(1.02);border-color:#f5b700;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(245,183,0,.25)}
+.skillcard .icon{font-size:44px;margin-bottom:14px}
+.skillcard h4{font-size:26px;margin-bottom:10px}
+.skillcard p{color:#dbe7f3;line-height:1.75;font-size:17px;margin-bottom:16px}
+.used{display:inline-block;background:rgba(245,183,0,.15);color:#f5b700;border:1px solid rgba(245,183,0,.5);padding:7px 14px;border-radius:20px;font-size:14px;font-weight:bold}
+.workflow{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin:10px 0 45px}
+.step{background:rgba(10,30,58,.9);border:1px solid rgba(245,183,0,.35);border-radius:18px;padding:24px;flex:1;min-width:170px;text-align:center}
+.step b{font-size:34px;display:block;margin-bottom:10px}
+.step h4{color:#f5b700;font-size:20px;margin-bottom:8px}
+.step p{color:#dbe7f3;line-height:1.65;font-size:16px}
+.arrow{align-self:center;font-size:30px;color:#f5b700;font-weight:bold}
+.learning{background:linear-gradient(120deg,rgba(245,183,0,.18),rgba(18,54,94,.95));border:2px solid #f5b700;border-radius:24px;padding:38px;text-align:center;box-shadow:0 0 45px rgba(245,183,0,.25)}
+.learning h3{font-size:34px;color:#f5b700;margin-bottom:16px}
+.learning p{font-size:20px;line-height:1.9;color:#e6eef8;max-width:850px;margin:0 auto}
+.bigproject{background:linear-gradient(145deg,rgba(18,54,94,.95),rgba(5,13,31,.97));border:1px solid rgba(245,183,0,.45);border-radius:28px;padding:42px;margin-bottom:42px;transition:.35s;position:relative;overflow:hidden}
+.bigproject:before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#f5b700,#7fc4e8,#f5b700)}
+.bigproject:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 40px rgba(245,183,0,.2)}
+.projhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.projhead h3{font-size:44px}
+.projhead h3 span{color:#f5b700}
+.projhead h4{color:#7fc4e8;font-size:22px;margin-top:8px}
+.status{padding:11px 22px;border-radius:30px;font-weight:bold;font-size:16px;white-space:nowrap}
+.live{background:rgba(46,230,107,.15);color:#2ee66b;border:1px solid #2ee66b}
+.complete{background:rgba(127,196,232,.15);color:#7fc4e8;border:1px solid #7fc4e8}
+.bigproject>p{font-size:20px;line-height:1.95;color:#e6eef8;margin-bottom:26px}
+.bigproject>p b{color:#f5b700}
+.projgrid{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.projbox{background:rgba(5,13,31,.65);border:1px solid rgba(127,196,232,.3);border-radius:18px;padding:26px;flex:1;min-width:280px}
+.projbox h5{color:#f5b700;font-size:21px;margin-bottom:14px}
+.projbox p,.projbox li{color:#e6eef8;line-height:1.85;font-size:17px}
+.projbox ul{list-style:none}
+.projbox li{margin-bottom:9px}
+.tag{display:inline-block;background:#050d1f;color:#f5b700;border:1px solid rgba(245,183,0,.45);padding:9px 18px;border-radius:20px;margin:0 7px 16px 0;font-size:16px;font-weight:bold}
+.projmeta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.meta{background:rgba(10,30,58,.9);border:1px solid rgba(245,183,0,.3);border-radius:14px;padding:16px 20px;flex:1;min-width:200px}
+.meta small{color:#7fc4e8;display:block;font-weight:bold;letter-spacing:1px;margin-bottom:6px}
+.meta b{font-size:18px}
+.degree{background:linear-gradient(120deg,rgba(245,183,0,.18),rgba(18,54,94,.95));border:2px solid #f5b700;border-radius:28px;padding:42px;margin-bottom:38px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:0 0 50px rgba(245,183,0,.25)}
+.degree .icon{font-size:80px}
+.degree h3{font-size:42px;margin-bottom:10px}
+.degree h3 span{color:#f5b700}
+.degree h4{color:#7fc4e8;font-size:24px;margin-bottom:14px}
+.degree p{color:#e6eef8;font-size:19px;line-height:1.85;max-width:760px}
+.edustats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:45px}
+.edustat{background:rgba(10,30,58,.9);border:1px solid rgba(245,183,0,.35);border-radius:20px;padding:28px;flex:1;min-width:210px;text-align:center;transition:.3s}
+.edustat:hover{transform:translateY(-7px);border-color:#f5b700}
+.edustat b{font-size:42px;color:#f5b700;display:block;margin:8px 0}
+.edustat span{color:#dbe7f3;font-size:17px;line-height:1.6}
+.semgrid{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:45px}
+.semcard{background:linear-gradient(145deg,rgba(18,54,94,.95),rgba(5,13,31,.97));border:1px solid rgba(127,196,232,.4);border-radius:22px;padding:30px;flex:1;min-width:190px;text-align:center;transition:.35s;position:relative;overflow:hidden}
+.semcard:before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#7fc4e8,#1d6fb8)}
+.semcard:hover{transform:translateY(-9px);border-color:#f5b700;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.semcard.bestcard{border:2px solid #f5b700;box-shadow:0 0 35px rgba(245,183,0,.35)}
+.semcard.bestcard:before{background:linear-gradient(90deg,#ffd94d,#f5b700)}
+.semcard h4{font-size:23px;color:#7fc4e8;margin-bottom:12px}
+.semcard .sgpa{font-size:46px;font-weight:bold;margin-bottom:6px}
+.semcard.bestcard .sgpa{color:#f5b700}
+.semcard p{color:#dbe7f3;font-size:16px;margin-bottom:18px;line-height:1.6}
+.progress{background:rgba(255,255,255,.12);height:14px;border-radius:20px;overflow:hidden}
+.progress div{height:100%;border-radius:20px;background:linear-gradient(90deg,#7fc4e8,#1d6fb8)}
+.progress .goldbar{background:linear-gradient(90deg,#ffd94d,#f5b700)}
+.resumeimg{width:100%;max-width:760px;display:block;margin:0 auto 28px;border-radius:18px;border:2px solid #f5b700}
+.worktogether{background:linear-gradient(120deg,rgba(245,183,0,.18),rgba(18,54,94,.95));border:2px solid #f5b700;border-radius:28px;padding:38px;margin:0 auto 40px;max-width:1050px;display:flex;align-items:center;gap:34px;flex-wrap:wrap;box-shadow:0 0 50px rgba(245,183,0,.25)}
+.worktogether img{width:150px;height:180px;object-fit:cover;border-radius:22px;border:3px solid #f5b700}
+.worktogether h3{font-size:40px;margin-bottom:12px}
+.worktogether h3 span{color:#f5b700}
+.worktogether p{color:#e6eef8;font-size:19px;line-height:1.85;max-width:720px;margin-bottom:18px}
+.openfor span{display:inline-block;background:rgba(5,13,31,.7);border:1px solid rgba(245,183,0,.6);color:#f5b700;padding:9px 17px;border-radius:25px;margin:0 8px 10px 0;font-weight:bold}
+.contactgrid{display:flex;gap:20px;flex-wrap:wrap;max-width:1050px;margin:0 auto 38px}
+.contactcard{background:linear-gradient(145deg,rgba(18,54,94,.95),rgba(5,13,31,.97));border:1px solid rgba(245,183,0,.4);border-radius:22px;padding:38px;flex:1 1 30%;min-width:280px;text-align:center;transition:.35s;text-decoration:none;color:white;position:relative;overflow:hidden}
+.contactcard:before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#f5b700,#7fc4e8)}
+.contactcard:hover{transform:translateY(-8px);border-color:#f5b700;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(245,183,0,.25)}
+.contactcard .icon{font-size:54px;margin-bottom:16px}
+.contactcard h3{font-size:27px;color:#f5b700;margin-bottom:10px}
+.contactcard p{color:#e6eef8;font-size:18px;line-height:1.7;overflow-wrap:anywhere}
+.center{text-align:center}
+footer{text-align:center;padding:28px;color:#c9d6e8;border-top:1px solid rgba(245,183,0,.2);line-height:2;font-size:17px}
 footer span{color:#f5b700;font-weight:bold}
-@media(max-width:700px){.hero h1{font-size:42px}nav a{display:none}.photo{width:100%}.bar{width:42px}}
+footer a{color:#e6eef8;text-decoration:none}
+footer a:hover{color:#f5b700}
+@media(max-width:1100px){.menu a{font-size:17px;margin:0 11px}.logo{font-size:26px}}
+@media(max-width:900px){.menu{display:none}h1{font-size:54px}.photo{width:100%;height:440px}.aboutphoto{width:100%}.fc1{right:5px}.fc2{left:5px}.fc3{right:5px}.aboutinfo p,.box{font-size:18px}.arrow{display:none}.detail{flex:1 1 100%}.bigproject{padding:28px}.projhead h3{font-size:34px}.degree{padding:28px}.degree h3{font-size:32px}.worktogether{padding:28px}.worktogether h3{font-size:32px}}
 </style>
 </head>
 <body>
+
 <nav>
-<div class="logo">UTTAM<span>.</span></div>
-<div>
-<a href="#">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-<a href="#education">Education</a><a href="#contact">Contact</a>
+<div class="logo">VARIYA <span>UTTAM</span><small>FULL STACK DEVELOPER</small></div>
+<div class="menu">
+<a class="active" onclick="showPage('home',this)">Home</a>
+<a onclick="showPage('about',this)">About</a>
+<a onclick="showPage('skills',this)">Skills</a>
+<a onclick="showPage('projects',this)">Projects</a>
+<a onclick="showPage('education',this)">Education</a>
+<a onclick="showPage('resume',this)">Resume</a>
+<a onclick="showPage('contact',this)">Contact</a>
 </div>
+<a class="hire" onclick="showPage('contact')">Hire Me →</a>
 </nav>
 
-<section class="hero">
+<section class="page show" id="home">
+<div class="hero">
 <div>
-<h3>HELLO, I AM</h3>
-<h1>UTTAM VARIYA</h1>
-<h2>Full Stack Developer</h2>
-<p>BCA Sem 6 student from Surat who builds complete web applications, from database design to live deployment. Creator of FoodBridge, a live MERN stack food donation platform, and a Blood Donation Management System built with PHP and MySQL.</p>
-<p class="ai">Currently exploring AI and Machine Learning.</p>
-<a class="btn gold" href="#projects">View Projects</a>
-<a class="btn line" href="resume.jpeg" download>Download Resume</a>
+<div class="badge"><span class="dot">●</span> Available for Opportunities</div>
+<p class="hello">— HELLO, I'M</p>
+<h1>VARIYA <span>UTTAM</span></h1>
+<p class="role">Full Stack <span>Developer</span></p>
+<p class="place">📍 BCA Sem 6 • VNSGU • Surat, Gujarat</p>
+<p class="desc">I build complete web applications from start to finish, from <b>database design</b> to <b>live deployment</b>. Creator of <b>FoodBridge</b>, a live food donation platform, and a <b>Blood Donation Management System</b>. Currently exploring <b>AI and Machine Learning</b>.</p>
+<a class="btn gold" onclick="showPage('projects')">View Projects →</a>
+<a class="btn line" href="resume.jpeg" download>Download Resume ⬇</a>
+<div class="social">
+<a href="tel:+916354944671">📞 +91 63549 44671</a>
+<a href="https://wa.me/916354944671" target="_blank">💬 WhatsApp</a>
+<a href="https://www.linkedin.com/in/uttam-variya-365775423" target="_blank">💼 LinkedIn</a>
+<a href="https://github.com/uttam-variya" target="_blank">🐙 GitHub</a>
+<a href="mailto:uttamvariya913@gmail.com">📧 Email Me</a>
 </div>
-<img class="photo" src="photo.jpeg" alt="Uttam Variya">
-</section>
-
-<section class="stats">
-<div class="card"><h2>2</h2><p>Full-Stack Projects</p></div>
-<div class="card"><h2>1</h2><p>Live Project Deployed</p></div>
-<div class="card"><h2>Sem 6</h2><p>BCA, VNSGU Surat</p></div>
-</section>
-
-<section class="marks" id="education">
-<h2>MY BCA JOURNEY - SEM 1 TO SEM 5</h2>
-<div class="bars">
-<div class="barbox"><div class="score">6.27</div><div class="bar" style="height:105px"></div><div class="sem">Sem 1</div></div>
-<div class="barbox"><div class="score">7.00</div><div class="bar" style="height:125px"></div><div class="sem">Sem 2</div></div>
-<div class="barbox"><div class="score">7.45</div><div class="bar" style="height:140px"></div><div class="sem">Sem 3</div></div>
-<div class="barbox"><div class="score">7.64</div><div class="bar best" style="height:150px"></div><div class="sem">Sem 4 ⭐</div></div>
-<div class="barbox"><div class="score">6.91</div><div class="bar" style="height:120px"></div><div class="sem">Sem 5</div></div>
+<div class="chips">
+<span class="chip">⚛ React</span><span class="chip">⬢ Node.js</span>
+<span class="chip">JS JavaScript</span><span class="chip">🍃 MongoDB</span>
+<span class="chip">Express.js</span><span class="chip">🐬 MySQL</span>
+<span class="chip">🐘 PHP</span><span class="chip">🗄️ phpMyAdmin</span>
+<span class="chip">💻 VS Code</span><span class="chip">🐙 GitHub</span>
+<span class="chip">🧡 HTML</span><span class="chip">💙 CSS</span>
+</div>
+<div class="stats">
+<div class="stat">💻<b>2</b><span>Full-Stack Projects</span></div>
+<div class="stat">🌍<b>1</b><span>Live Project</span></div>
+<div class="stat">🎓<b>7.64</b><span>Best SGPA ⭐</span></div>
+<div class="stat">💼<b>Surat</b><span>India • Remote Friendly</span></div>
+</div>
+</div>
+<div class="photowrap">
+<img class="photo" src="photo.jpeg" alt="Variya Uttam">
+<div class="floatcard fc1">&lt;/&gt; Full Stack<small>React • Node • MongoDB</small></div>
+<div class="floatcard fc2"><span class="dot">●</span> BCA Sem 6<small>Surat, India</small></div>
+<div class="floatcard fc3">🏆 Passionate<small>Problem Solver</small></div>
+</div>
+</div>
+<div class="livebanner">
+<div>
+<h3>🍲 Featured Live Project: <span>FoodBridge</span></h3>
+<p>A MERN stack food donation platform connecting donors with NGOs and people in need. Live on Netlify with its backend API on Render.</p>
+</div>
+<a class="btn gold" href="https://foodbridge-xui3.netlify.app" target="_blank">🌍 Visit Live Website →</a>
 </div>
 </section>
 
-<section class="section" id="skills">
-<h2>MY SKILLS</h2>
-<div class="skills">
-<span class="skill">HTML</span><span class="skill">CSS</span>
-<span class="skill">JavaScript</span><span class="skill">React</span>
-<span class="skill">Node.js</span><span class="skill">Express.js</span>
-<span class="skill">MongoDB</span><span class="skill">PHP</span>
-<span class="skill">MySQL</span><span class="skill">Git & GitHub</span>
+<section class="page" id="about">
+<h2 class="title">ABOUT ME</h2>
+<p class="sub">Get to know me, my journey, and what I love to build.</p>
+<div class="aboutwrap">
+<img class="aboutphoto" src="photo.jpeg" alt="Variya Uttam">
+<div class="aboutinfo">
+<h3>I'm <span>Variya Uttam</span></h3>
+<h4>Full Stack Developer | BCA Sem 6 Student</h4>
+<p>Hello! I am a passionate Full Stack Developer from Surat, Gujarat. I love turning ideas into real, working web applications that people can actually use. I do not just write code, I build complete products, from designing the database to deploying the final website live on the internet.</p>
+<p>My biggest project is <b>FoodBridge</b>, a food donation platform built with the MERN stack. It connects food donors with NGOs and people in need so that good food does not go to waste. Its frontend is live on Netlify and its backend API is live on Render.</p>
+<p>I also built a <b>Blood Donation Management System</b> using PHP and MySQL, with donor registration, search by blood group, blood stock management, and an admin panel.</p>
+<div class="details">
+<div class="detail"><small>👤 NAME</small><b>Variya Uttam</b></div>
+<div class="detail"><small>📍 LOCATION</small><b>Surat, Gujarat, India</b></div>
+<div class="detail"><small>🎓 EDUCATION</small><b>BCA Sem 6</b></div>
+<div class="detail"><small>🏫 UNIVERSITY</small><b>VNSGU, Surat</b></div>
+<div class="detail"><small>📧 EMAIL</small><b><a href="mailto:uttamvariya913@gmail.com">uttamvariya913@gmail.com</a></b></div>
+<div class="detail"><small>📞 PHONE</small><b><a href="tel:+916354944671">+91 63549 44671</a></b></div>
+<div class="detail"><small>💬 WHATSAPP</small><b><a href="https://wa.me/916354944671" target="_blank">+91 63549 44671</a></b></div>
+<div class="detail"><small>💼 STATUS</small><b>Open to Internships</b></div>
+</div>
+<a class="btn gold" href="resume.jpeg" download>Download Resume ⬇</a>
+<a class="btn line" onclick="showPage('contact')">Contact Me →</a>
+</div>
+</div>
+<div class="what">
+<div class="whatcard"><h3>🎨 Frontend</h3><p>Clean and responsive user interfaces with HTML, CSS, JavaScript, and React that look good on mobile and laptop.</p></div>
+<div class="whatcard"><h3>⚙️ Backend</h3><p>Strong server-side logic and APIs with Node.js, Express.js, and PHP, including login and authentication.</p></div>
+<div class="whatcard"><h3>🗄️ Database</h3><p>Well-planned data storage with MongoDB and MySQL, designed before writing a single line of code.</p></div>
+<div class="whatcard"><h3>🚀 Deployment</h3><p>Taking projects live on the internet using Netlify, Render, and GitHub Pages, just like FoodBridge.</p></div>
+</div>
+<div class="box">
+<h3>📖 My Journey</h3>
+<p>My journey in technology began when I joined the <b>Bachelor of Computer Applications</b> program at VNSGU, Surat. In the beginning, everything was new for me, but with every semester I understood computers, programming, and the internet a little more deeply.</p>
+<p>As I moved forward in my studies, I discovered my real interest in <b>web development</b>. I started learning how websites are designed, how they work behind the screen, and how data is stored and managed. Step by step, I learned HTML, CSS, and JavaScript, and then moved towards modern technologies like <b>React, Node.js, Express.js, and MongoDB</b>.</p>
+<p>Learning alone was never enough for me, so I started building. I created <b>FoodBridge</b>, a food donation platform that connects donors with NGOs and people in need, and proudly deployed it live on the internet. I also developed a <b>Blood Donation Management System</b> with PHP and MySQL, which taught me how real data and real users are handled in a complete system.</p>
+<p>Today, I am in my <b>final semester of BCA</b>, and I have grown from a curious student into a confident full-stack developer who can build a complete application from start to finish. Along with this, I am now <b>exploring Artificial Intelligence and Machine Learning</b>, because I believe the future belongs to developers who can build smart applications.</p>
+<p>🎯 <b>My goal</b> is to begin my professional career as an intern or junior full-stack developer, learn from experienced developers, contribute to real products, and keep growing every single day.</p>
 </div>
 </section>
 
-<section class="section" id="projects">
-<h2>MY PROJECTS</h2>
-<div class="projects">
+<section class="page" id="skills">
+<h2 class="title">MY SKILLS</h2>
+<p class="sub">Not just names on a list. These are the technologies I have actually used to build, complete, and deploy real projects.</p>
+<div class="skillgroup">
+<h3>🎨 <span>Frontend</span> Development</h3>
+<div class="skillgrid">
+<div class="skillcard"><div class="icon">🧡</div><h4>HTML</h4><p>The structure of every web page I build, with clean and meaningful layout.</p><span class="used">Used in: Both Projects</span></div>
+<div class="skillcard"><div class="icon">💙</div><h4>CSS</h4><p>Beautiful, responsive designs with animations that work on mobile and laptop.</p><span class="used">Used in: This Portfolio</span></div>
+<div class="skillcard"><div class="icon">💛</div><h4>JavaScript</h4><p>Making websites interactive, from button clicks to live data on the screen.</p><span class="used">Used in: FoodBridge</span></div>
+<div class="skillcard"><div class="icon">⚛️</div><h4>React</h4><p>Modern, fast user interfaces built with reusable components.</p><span class="used">Used in: FoodBridge</span></div>
+</div>
+</div>
+<div class="skillgroup">
+<h3>⚙️ <span>Backend</span> Development</h3>
+<div class="skillgrid">
+<div class="skillcard"><div class="icon">🟢</div><h4>Node.js</h4><p>The engine that runs my server and handles requests from users.</p><span class="used">Used in: FoodBridge</span></div>
+<div class="skillcard"><div class="icon">🚂</div><h4>Express.js</h4><p>Building secure APIs that connect the frontend with the database.</p><span class="used">Used in: FoodBridge</span></div>
+<div class="skillcard"><div class="icon">🐘</div><h4>PHP</h4><p>Server-side programming for complete management systems.</p><span class="used">Used in: Blood Donation</span></div>
+</div>
+</div>
+<div class="skillgroup">
+<h3>🗄️ <span>Database</span> Management</h3>
+<div class="skillgrid">
+<div class="skillcard"><div class="icon">🍃</div><h4>MongoDB</h4><p>Flexible NoSQL database for storing users, donations, and requests.</p><span class="used">Used in: FoodBridge</span></div>
+<div class="skillcard"><div class="icon">🐬</div><h4>MySQL</h4><p>Structured relational database with well-planned tables and queries.</p><span class="used">Used in: Blood Donation</span></div>
+<div class="skillcard"><div class="icon">🛠️</div><h4>phpMyAdmin</h4><p>Managing MySQL databases, tables, and data through a visual panel.</p><span class="used">Used in: Blood Donation</span></div>
+</div>
+</div>
+<div class="skillgroup">
+<h3>🧰 <span>Tools</span> & Deployment</h3>
+<div class="skillgrid">
+<div class="skillcard"><div class="icon">💻</div><h4>VS Code</h4><p>My daily code editor for writing, testing, and debugging projects.</p><span class="used">Used in: Every Project</span></div>
+<div class="skillcard"><div class="icon">🐙</div><h4>Git & GitHub</h4><p>Saving, managing, and sharing my code safely with version control.</p><span class="used">Used in: Every Project</span></div>
+<div class="skillcard"><div class="icon">🌐</div><h4>Netlify</h4><p>Deploying frontends live on the internet for the whole world to see.</p><span class="used">Used in: FoodBridge</span></div>
+<div class="skillcard"><div class="icon">☁️</div><h4>Render</h4><p>Hosting backend APIs live so the application works from anywhere.</p><span class="used">Used in: FoodBridge</span></div>
+</div>
+</div>
+<h3 style="font-size:30px;margin-bottom:22px">🔄 How I <span style="color:#f5b700">Build</span> a Project</h3>
+<div class="workflow">
+<div class="step"><b>💡</b><h4>Idea</h4><p>Understand the real problem first</p></div>
+<div class="arrow">→</div>
+<div class="step"><b>🗄️</b><h4>Database</h4><p>Plan how data will be stored</p></div>
+<div class="arrow">→</div>
+<div class="step"><b>💻</b><h4>Build</h4><p>Frontend, backend and APIs</p></div>
+<div class="arrow">→</div>
+<div class="step"><b>🧪</b><h4>Test</h4><p>Check every feature carefully</p></div>
+<div class="arrow">→</div>
+<div class="step"><b>🚀</b><h4>Deploy</h4><p>Take it live on the internet</p></div>
+</div>
+<div class="learning">
+<h3>🤖 Currently Learning: AI & Machine Learning</h3>
+<p>I am now exploring Artificial Intelligence and Machine Learning, because the next generation of web applications will not just work, they will think, learn, and help users in smarter ways. My goal is to combine full-stack development with AI.</p>
+</div>
+</section>
 
-<div class="project">
-<h3>🍲 FoodBridge</h3>
-<h4>Food Donation Platform - Live Project</h4>
-<p>A full-stack MERN platform that connects food donors with NGOs and people in need, reducing food waste. Frontend deployed on Netlify and backend API live on Render.</p>
+<section class="page" id="projects">
+<h2 class="title">MY PROJECTS</h2>
+<p class="sub">Two complete full-stack projects built to solve real problems. One is live on the internet for anyone to use, the other is a complete management system.</p>
+<div class="bigproject">
+<div class="projhead">
+<div>
+<h3>🍲 Food<span>Bridge</span></h3>
+<h4>Food Donation Platform</h4>
+</div>
+<span class="status live">● LIVE ON INTERNET</span>
+</div>
+<p><b>FoodBridge</b> is a full-stack MERN platform that connects <b>food donors</b> with <b>NGOs and people in need</b>. Every day, a large amount of good food is wasted while many people sleep hungry. FoodBridge bridges this gap by making food donation simple, fast, and organised, so extra food reaches the right people instead of the dustbin.</p>
+<div class="projgrid">
+<div class="projbox">
+<h5>❗ The Problem</h5>
+<p>Restaurants, events, and homes throw away extra food every day, while NGOs and needy people nearby do not even know that food is available. There was no simple connection between the giver and the receiver.</p>
+</div>
+<div class="projbox">
+<h5>✅ My Solution</h5>
+<p>I built one platform where donors can offer extra food and NGOs or needy people can find and request it. The complete system works live on the internet, with the frontend on Netlify and the backend API on Render.</p>
+</div>
+<div class="projbox">
+<h5>⭐ Key Features</h5>
+<ul>
+<li>✅ Food donation by donors</li>
+<li>✅ Connection with NGOs and people in need</li>
+<li>✅ User-friendly React interface</li>
+<li>✅ REST API with Node.js and Express.js</li>
+<li>✅ Data stored safely in MongoDB</li>
+<li>✅ Fully deployed and live online</li>
+</ul>
+</div>
+</div>
+<div class="projmeta">
+<div class="meta"><small>👨‍💻 MY ROLE</small><b>Full Stack Developer</b></div>
+<div class="meta"><small>🎨 FRONTEND</small><b>React, Live on Netlify</b></div>
+<div class="meta"><small>⚙️ BACKEND</small><b>Node.js API, Live on Render</b></div>
+<div class="meta"><small>🗄️ DATABASE</small><b>MongoDB</b></div>
+</div>
 <span class="tag">React</span><span class="tag">Node.js</span>
-<span class="tag">Express.js</span><span class="tag">MongoDB</span><br>
-<a class="btn gold" href="https://foodbridge-xui3.netlify.app" target="_blank">View Live Project</a>
+<span class="tag">Express.js</span><span class="tag">MongoDB</span>
+<span class="tag">JavaScript</span><span class="tag">Netlify</span><span class="tag">Render</span><br>
+<a class="btn gold" href="https://foodbridge-xui3.netlify.app" target="_blank">🌍 View Live Project →</a>
+<a class="btn line" href="https://github.com/uttam-variya" target="_blank">🐙 View on GitHub</a>
 </div>
-
-<div class="project">
-<h3>🩸 Blood Donation</h3>
+<div class="bigproject">
+<div class="projhead">
+<div>
+<h3>🩸 Blood <span>Donation</span></h3>
 <h4>Blood Donation Management System</h4>
-<p>A complete system to manage blood donors, blood requests, and blood stock. Built with PHP and MySQL with donor registration, search by blood group, and an admin panel.</p>
+</div>
+<span class="status complete">✔ COMPLETE SYSTEM</span>
+</div>
+<p>The <b>Blood Donation Management System</b> is a complete web application built with <b>PHP and MySQL</b> to manage blood donors, blood requests, and blood stock in one place. In an emergency, finding the right blood group quickly can save a life. This system makes donor information organised, searchable, and easy to manage through an admin panel.</p>
+<div class="projgrid">
+<div class="projbox">
+<h5>❗ The Problem</h5>
+<p>When blood is needed urgently, families struggle to find donors of the right blood group. Donor records kept manually are slow to search and hard to update, and blood stock information is often unclear.</p>
+</div>
+<div class="projbox">
+<h5>✅ My Solution</h5>
+<p>I built a digital system where donors register themselves, anyone can search donors by blood group, blood requests are managed properly, and the admin controls donors, requests, and stock from one panel.</p>
+</div>
+<div class="projbox">
+<h5>⭐ Key Features</h5>
+<ul>
+<li>✅ Donor registration system</li>
+<li>✅ Search donors by blood group</li>
+<li>✅ Blood request management</li>
+<li>✅ Blood stock management</li>
+<li>✅ Admin panel for full control</li>
+<li>✅ Database managed with phpMyAdmin</li>
+</ul>
+</div>
+</div>
+<div class="projmeta">
+<div class="meta"><small>👨‍💻 MY ROLE</small><b>Full Stack Developer</b></div>
+<div class="meta"><small>🎨 FRONTEND</small><b>HTML, CSS</b></div>
+<div class="meta"><small>⚙️ BACKEND</small><b>PHP</b></div>
+<div class="meta"><small>🗄️ DATABASE</small><b>MySQL, phpMyAdmin</b></div>
+</div>
 <span class="tag">PHP</span><span class="tag">MySQL</span>
-<span class="tag">HTML</span><span class="tag">CSS</span><br>
-<a class="btn line" href="https://github.com/uttam-variya" target="_blank">View on GitHub</a>
+<span class="tag">phpMyAdmin</span><span class="tag">HTML</span><span class="tag">CSS</span><br>
+<a class="btn gold" href="https://github.com/uttam-variya" target="_blank">🐙 View on GitHub →</a>
+<a class="btn line" onclick="showPage('contact')">💬 Ask Me About This Project</a>
 </div>
-
+<div class="learning">
+<h3>🚀 What These Projects Prove</h3>
+<p>I can take an idea from a real problem, design its database, build its frontend and backend, connect everything together, and deploy it live. That is exactly what a full-stack developer does in a real company.</p>
 </div>
 </section>
 
-<section class="section contact" id="contact">
-<h2>CONTACT ME</h2>
-<p>Based in Surat, Gujarat. Open to internships and full-stack developer opportunities.</p>
-<a class="btn gold" href="https://github.com/uttam-variya" target="_blank">My GitHub</a>
+<section class="page" id="education">
+<h2 class="title">MY EDUCATION</h2>
+<p class="sub">My academic journey in computer applications, from my first semester to my final semester, and everything it taught me.</p>
+<div class="degree">
+<div>
+<h3>🎓 Bachelor of <span>Computer Applications</span></h3>
+<h4>VNSGU, Surat • BCA Sem 6 • Final Year</h4>
+<p>I am pursuing my BCA from Veer Narmad South Gujarat University, Surat. This degree gave me a strong foundation in programming, databases, web technologies, and software development, and it is where my journey as a full-stack developer began.</p>
+</div>
+<div class="icon">🏫</div>
+</div>
+<div class="edustats">
+<div class="edustat">⭐<b>7.64</b><span>Best SGPA<br>Semester 4</span></div>
+<div class="edustat">📊<b>7.05</b><span>Average SGPA<br>Sem 1 to Sem 5</span></div>
+<div class="edustat">📈<b>+1.37</b><span>Improvement<br>Sem 1 to Sem 4</span></div>
+<div class="edustat">🎯<b>Sem 6</b><span>Currently Studying<br>Final Semester</span></div>
+</div>
+<h3 style="font-size:32px;margin-bottom:24px">📚 Semester by <span style="color:#f5b700">Semester</span> Journey</h3>
+<div class="semgrid">
+<div class="semcard">
+<h4>Semester 1</h4>
+<div class="sgpa">6.27</div>
+<p>The beginning of my computer science journey</p>
+<div class="progress"><div style="width:63%"></div></div>
+</div>
+<div class="semcard">
+<h4>Semester 2</h4>
+<div class="sgpa">7.00</div>
+<p>Stronger concepts and growing confidence</p>
+<div class="progress"><div style="width:70%"></div></div>
+</div>
+<div class="semcard">
+<h4>Semester 3</h4>
+<div class="sgpa">7.45</div>
+<p>Deep interest in web development begins</p>
+<div class="progress"><div style="width:75%"></div></div>
+</div>
+<div class="semcard bestcard">
+<h4>Semester 4 ⭐</h4>
+<div class="sgpa">7.64</div>
+<p>My best semester performance so far</p>
+<div class="progress"><div class="goldbar" style="width:76%"></div></div>
+</div>
+<div class="semcard">
+<h4>Semester 5</h4>
+<div class="sgpa">6.91</div>
+<p>Focused on building real full-stack projects</p>
+<div class="progress"><div style="width:69%"></div></div>
+</div>
+<div class="semcard bestcard">
+<h4>Semester 6 🎯</h4>
+<div class="sgpa">Now</div>
+<p>Final semester, preparing for my career</p>
+<div class="progress"><div class="goldbar" style="width:100%"></div></div>
+</div>
+</div>
+<h3 style="font-size:32px;margin-bottom:24px">💡 What BCA <span style="color:#f5b700">Taught Me</span></h3>
+<div class="what" style="margin-top:0">
+<div class="whatcard"><h3>💻 Programming</h3><p>Strong logic building and problem solving, the foundation of every application I develop today.</p></div>
+<div class="whatcard"><h3>🗄️ Databases</h3><p>How data is stored, organised, and managed with MySQL, phpMyAdmin, and later MongoDB.</p></div>
+<div class="whatcard"><h3>🌐 Web Technologies</h3><p>How websites and web applications work, from the browser screen to the server behind it.</p></div>
+<div class="whatcard"><h3>🚀 Real Projects</h3><p>Applying classroom knowledge to build FoodBridge and the Blood Donation Management System.</p></div>
+</div>
+<div class="learning">
+<h3>🎯 My Focus in Final Semester</h3>
+<p>Completing my BCA with a strong finish, improving my full-stack development skills, exploring AI and Machine Learning, and preparing to start my professional career as a developer through internships and job opportunities.</p>
+</div>
+</section>
+
+<section class="page" id="resume">
+<h2 class="title">MY RESUME</h2>
+<p class="sub">Download my resume or view it below.</p>
+<img class="resumeimg" src="resume.jpeg" alt="Variya Uttam Resume">
+<div class="center"><a class="btn gold" href="resume.jpeg" download>Download Resume ⬇</a></div>
+</section>
+
+<section class="page" id="contact">
+<h2 class="title">CONTACT ME</h2>
+<p class="sub">Call me, message me on WhatsApp, or connect with me on any platform below. I usually reply quickly.</p>
+
+<div class="worktogether">
+<img src="photo.jpeg" alt="Variya Uttam">
+<div>
+<h3>🤝 Let's <span>Work Together</span></h3>
+<p>I am <b>Variya Uttam</b>, a Full Stack Developer from Surat in my final semester of BCA. I have built and deployed real projects, and now I am ready to bring that energy to a real team.</p>
+<div class="openfor">
+<span>● Open to Internships</span>
+<span>Junior Full Stack Developer</span>
+<span>Remote Work</span>
+<span>Surat, Gujarat</span>
+</div>
+</div>
+</div>
+
+<div class="contactgrid">
+<a class="contactcard" href="tel:+916354944671">
+<div class="icon">📞</div>
+<h3>Call Me</h3>
+<p>+91 63549 44671<br>Tap to call directly</p>
+</a>
+<a class="contactcard" href="https://wa.me/916354944671" target="_blank">
+<div class="icon">💬</div>
+<h3>WhatsApp</h3>
+<p>+91 63549 44671<br>Tap to start chatting</p>
+</a>
+<a class="contactcard" href="mailto:uttamvariya913@gmail.com">
+<div class="icon">📧</div>
+<h3>Email Me</h3>
+<p>uttamvariya913@gmail.com<br>Tap to send an email</p>
+</a>
+<a class="contactcard" href="https://www.linkedin.com/in/uttam-variya-365775423" target="_blank">
+<div class="icon">💼</div>
+<h3>LinkedIn</h3>
+<p>Variya Uttam<br>Connect professionally</p>
+</a>
+<a class="contactcard" href="https://github.com/uttam-variya" target="_blank">
+<div class="icon">🐙</div>
+<h3>GitHub</h3>
+<p>github.com/uttam-variya<br>See my code and projects</p>
+</a>
+<div class="contactcard">
+<div class="icon">📍</div>
+<h3>Location</h3>
+<p>Surat, Gujarat, India<br>Open to remote work</p>
+</div>
+</div>
+<div class="center">
+<a class="btn gold" href="tel:+916354944671">📞 Call Now</a>
+<a class="btn line" href="https://wa.me/916354944671" target="_blank">💬 WhatsApp Me</a>
 <a class="btn line" href="resume.jpeg" download>Download Resume</a>
+</div>
+<div class="learning" style="margin-top:38px">
+<h3>🙏 Thank You for Visiting</h3>
+<p>Thank you for taking the time to see my portfolio. If you are looking for a hardworking developer who learns fast and builds real products, I would love to hear from you.</p>
+</div>
 </section>
 
-<footer>Made with ❤️ by <span>Uttam Variya</span> | Surat, Gujarat</footer>
+<footer>
+Made with ❤️ by <span>Variya Uttam</span> | Full Stack Developer | Surat, Gujarat<br>
+📞 <a href="tel:+916354944671">+91 63549 44671</a> &nbsp;|&nbsp;
+📧 <a href="mailto:uttamvariya913@gmail.com">uttamvariya913@gmail.com</a> &nbsp;|&nbsp;
+💼 <a href="https://www.linkedin.com/in/uttam-variya-365775423" target="_blank">LinkedIn</a> &nbsp;|&nbsp;
+🐙 <a href="https://github.com/uttam-variya" target="_blank">GitHub</a>
+</footer>
 
+<script>
+function showPage(id,link){
+document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('.menu a').forEach(function(a){a.classList.remove('active')});
+if(link){link.classList.add('active')}
+window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
